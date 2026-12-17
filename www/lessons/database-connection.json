@@ -1,0 +1,25 @@
+{
+  "title": "Database Connection (SQLite)",
+  "items": [
+    {
+      "title": "Connect and create a table",
+      "code": "# SQLite යනු ගොනුවක් ලෙස ගබඩා වන කුඩා database (දත්ත සමුදාය) එකක්.\n# connect(\"school.db\") → ගොනුව විවෘත කරයි (නැත්නම් අලුතින් සාදයි).\n# cursor → SQL විධාන (commands) ක්‍රියාත්මක කරන මෙවලම.\n# CREATE TABLE → වගුවක් (table) සාදයි.   commit() → වෙනස්කම් සුරකියි.\n# close() → සම්බන්ධතාව වසයි.\n\n# SQLite runs inside the browser. school.db appears in the Files panel and can be downloaded.\nimport sqlite3\n\nconn = sqlite3.connect(\"school.db\")\ncur = conn.cursor()\ncur.execute(\"CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY, name TEXT, mark INTEGER)\")\nconn.commit()\nconn.close()\nprint(\"Database ready\")\n"
+    },
+    {
+      "title": "Insert rows",
+      "code": "# INSERT INTO → වගුවට නව පේළි (rows) එකතු කරයි.\n# ? සලකුණු → අගයන් ආරක්ෂිතව යැවීමට (SQL injection වැළැක්වීමට).\n# executemany() → පේළි කිහිපයක් එකවර ඇතුළත් කරයි.\n# අවවාදයයි: නැවත නැවත run කළොත් එකම පේළි නැවත එකතු වේ!\n\nimport sqlite3\n\nconn = sqlite3.connect(\"school.db\")\ncur = conn.cursor()\ncur.execute(\"CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY, name TEXT, mark INTEGER)\")\n\nrows = [(\"Nimal\", 82), (\"Kamala\", 91), (\"Sunil\", 67)]\ncur.executemany(\"INSERT INTO students (name, mark) VALUES (?, ?)\", rows)\nconn.commit()\nprint(cur.rowcount, \"rows added\")\nconn.close()\n"
+    },
+    {
+      "title": "Query with WHERE and ORDER BY",
+      "code": "# SELECT → වගුවෙන් දත්ත කියවයි.\n# WHERE mark >= ? → කොන්දේසියට ගැළපෙන පේළි පමණක්.\n# ORDER BY mark DESC → marks විශාලම සිට කුඩාම දක්වා පිළිවෙළට.\n# fetchall() → සියලුම ප්‍රතිඵල list එකක් ලෙස ගනී.\n\n# Run \"Insert rows\" first so the table has data.\nimport sqlite3\n\nconn = sqlite3.connect(\"school.db\")\ncur = conn.cursor()\ncur.execute(\"SELECT name, mark FROM students WHERE mark >= ? ORDER BY mark DESC\", (70,))\nfor name, mark in cur.fetchall():\n    print(name, mark)\nconn.close()\n"
+    },
+    {
+      "title": "Update and delete",
+      "code": "# UPDATE ... SET → පවතින පේළියක අගය වෙනස් කරයි (Nimal → 95).\n# DELETE FROM ... WHERE → කොන්දේසියට ගැළපෙන පේළි මකයි (marks 70 ට අඩු).\n# commit() නොකළොත් වෙනස්කම් සුරැකෙන්නේ නැහැ.\n# COUNT(*) → ඉතිරි පේළි ගණන.\n\nimport sqlite3\n\nconn = sqlite3.connect(\"school.db\")\ncur = conn.cursor()\ncur.execute(\"UPDATE students SET mark = ? WHERE name = ?\", (95, \"Nimal\"))\ncur.execute(\"DELETE FROM students WHERE mark < ?\", (70,))\nconn.commit()\n\ncur.execute(\"SELECT COUNT(*) FROM students\")\nprint(\"Students left:\", cur.fetchone()[0])\nconn.close()\n"
+    },
+    {
+      "title": "Handle database errors",
+      "code": "# try / except sqlite3.Error → database error එකක් ආවොත් පණිවිඩයක් පෙන්වයි.\n# finally → error ආවත් නැතත් අනිවාර්යයෙන් run වේ - connection එක වසයි.\n# උත්සාහ කරන්න: table නම students වෙනුවට std ලෙස වෙනස් කර error එක බලන්න.\n\nimport sqlite3\n\nconn = None\ntry:\n    conn = sqlite3.connect(\"school.db\")\n    cur = conn.cursor()\n    cur.execute(\"SELECT * FROM students\")\n    print(cur.fetchall())\nexcept sqlite3.Error as e:\n    print(\"Database error:\", e)\nfinally:\n    if conn:\n        conn.close()\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+ "title": "Strings",
+ "items": [
+  {
+   "title": "Slicing and indexing",
+   "code": "# s[0] → පළමු අකුර,  s[-1] → අන්තිම අකුර\n# s[a:b] → a සිට b ට පෙර දක්වා\n\ns = \"Python\"\nprint(s[0], s[-1])\nprint(s[1:4])\nprint(s[::-1])   # ආපස්සට\n"
+  },
+  {
+   "title": "String methods",
+   "code": "# method එකක් අලුත් string එකක් ආපසු දෙයි; මුල් එක වෙනස් නොවේ\n\ntext = \"  hello world  \"\nprint(text.strip().title())\nprint(text.upper())\nprint(text.count(\"o\"))\nprint(text.replace(\"world\", \"Python\"))\nprint(\"a,b,c\".split(\",\"))\nprint(\"-\".join([\"2026\", \"12\", \"15\"]))\n"
+  },
+  {
+   "title": "f-strings and formatting",
+   "code": "# f\"...{variable}...\" → text තුළට අගය දමයි\n# :.2f → දශම ස්ථාන 2\n\nname = \"Nimal\"\nmarks = 87.4567\nprint(f\"{name} scored {marks:.2f}\")\nprint(f\"{name:<10}|{marks:>8.1f}|\")\n"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+ "title": "Lists and Dictionaries",
+ "items": [
+  {
+   "title": "List methods",
+   "code": "# append → අගට, insert → ස්ථානයකට, remove / pop → ඉවත් කිරීම\n\nnums = [5, 2, 9]\nnums.append(1)\nnums.insert(0, 7)\nnums.remove(2)\nlast = nums.pop()\nnums.sort()\nprint(nums, \"popped:\", last)\nprint(sum(nums), max(nums), len(nums))\n"
+  },
+  {
+   "title": "List comprehension",
+   "code": "# [අගය for item in list if කොන්දේසිය]\n\nsquares = [n * n for n in range(1, 8)]\neven = [n for n in squares if n % 2 == 0]\nprint(squares)\nprint(even)\n"
+  },
+  {
+   "title": "Loop through a dictionary",
+   "code": "# .items() → key සහ value දෙකම ලැබේ\n\nmarks = {\"Nimal\": 78, \"Kamala\": 91}\nmarks[\"Ravi\"] = 64\nfor name, m in marks.items():\n    print(name, \"->\", m)\nprint(\"Best:\", max(marks, key=marks.get))\n"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Basic Syntax",
+  "items": [
+    {
+      "title": "Hello World and print()",
+      "code": "# print() මගින් තිරයේ දේවල් පෙන්වයි.\n#   \"A\", \"B\", \"C\" කිහිපයක් දුන්නොත් ඒවා අතර හිස්තැනක් වැටේ.\n#   sep=\"-\"  → අතර තබන සලකුණ වෙනස් කරයි\n#   end=\" \"  → අවසානයේ අලුත් පේළියකට යන්නේ නැහැ\n# ඊළඟ print() එක එකම පේළියේ දිගටම ලියවේ.\n\n# Lines starting with # are comments\nprint(\"Hello, World!\")\nprint(\"Python\", \"is\", \"fun\")\nprint(\"A\", \"B\", \"C\", sep=\"-\")\nprint(\"No new line\", end=\" \")\nprint(\"same line\")\n"
+    },
+    {
+      "title": "Indentation matters",
+      "code": "# Indentation (පේළිය මුලින් හිස්තැන් තැබීම) Python වල ඉතා වැදගත්.\n# if ඇතුළත පේළි හිස්තැන් 4ක් ඇතුළට ලියන්න ඕන -\n# ඒවා කොන්දේසිය (age >= 18) සත්‍ය නම් පමණක් run වෙනවා.\n# else කොටස run වෙන්නේ කොන්දේසිය අසත්‍ය නම්.\n# උත්සාහ කරන්න: age = 15 දමා බලන්න.\n\nage = 20\n\nif age >= 18:\n    print(\"Adult\")\n    print(\"Can vote\")\nelse:\n    print(\"Minor\")\n\nprint(\"This line always runs\")\n"
+    },
+    {
+      "title": "Taking input",
+      "code": "# input() මගින් පරිශීලකයාගෙන් (user) දත්ත ඉල්ලයි.\n# ඇතුළත් කළ දේ name නම් variable එකේ ගබඩා වේ.\n# len(name) → නමේ අකුරු ගණන.\n# උත්සාහ කරන්න: ඔබේ නම ඇතුළත් කර බලන්න.\n\nname = input(\"Enter your name: \")\nprint(\"Hello,\", name)\nprint(\"Your name has\", len(name), \"letters\")\n"
+    },
+    {
+      "title": "Comments and multi-line strings",
+      "code": "# # ලකුණ සහිත පේළි comments - Python ඒවා නොසලකා හරිනවා.\n# Comments තියෙන්නේ code එක තේරුම් ගැනීමට උදව් වෙන්න.\n# තුන් උද්ධෘත ලකුණු (\"\"\" \"\"\") අතර පේළි කිහිපයක් ලිවිය හැක (multi-line string).\n# පේළියක අගටත් comment එකක් ලිවිය හැක (x = 10  # ...).\n\n# This is a single-line comment\n\n\"\"\"\nThis is a multi-line string.\nIt is often used as a comment or docstring.\n\"\"\"\n\nprint(\"Comments are ignored by Python\")\nx = 10  # a comment at the end of a line\nprint(x)\n"
+    },
+    {
+      "title": "Common syntax errors (fix them!)",
+      "code": "# මෙහි හිතාමතාම වැරදි තිබෙනවා!\n# Error message එක කියවා වැරැද්ද සොයාගෙන නිවැරදි කරන්න.\n# Python පෙන්වන පේළි අංකය සහ පණිවිඩය (message) ඔබේ උපකාරකයා වෙයි.\n\n# Try removing the # from one line at a time and read the error.\n\nprint(\"Missing bracket\"\n# if 5 > 3\n# print(\"Not indented\")\n# prnt(\"Misspelled function\")\n# print(\"Quote mismatch')\n"
+    }
+  ]
+}

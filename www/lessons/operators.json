@@ -1,0 +1,25 @@
+{
+  "title": "Operators",
+  "items": [
+    {
+      "title": "Arithmetic operators",
+      "code": "# Arithmetic operators (ගණිත ක්‍රියාකාරක):\n#   +  එකතු,  -  අඩු,  *  ගුණ,  /  බෙදීම (දශම පිළිතුරක්)\n#   //  බෙදා නිඛිල කොටස පමණක්,  %  ඉතිරිය (remainder)\n#   **  බලය (power)\n# උදා: 17 // 5 = 3  සහ  17 % 5 = 2\n\na, b = 17, 5\n\nprint(\"a + b =\", a + b)\nprint(\"a - b =\", a - b)\nprint(\"a * b =\", a * b)\nprint(\"a / b =\", a / b)\nprint(\"a // b =\", a // b)\nprint(\"a % b =\", a % b)\nprint(\"a ** b =\", a ** b)\n"
+    },
+    {
+      "title": "Comparison operators",
+      "code": "# Comparison operators (සංසන්දන): පිළිතුර True හෝ False.\n#   ==  සමානද?,   !=  අසමානද?\n#   <   කුඩාද?,   >=  විශාල හෝ සමානද?\n# = එකක් අගයක් ගබඩා කරයි,  == දෙකක් සමානදැයි බලයි.\n\nx = 10\ny = 20\n\nprint(x == y)\nprint(x != y)\nprint(x < y)\nprint(x >= y)\n"
+    },
+    {
+      "title": "Logical operators",
+      "code": "# Logical operators (තාර්කික):\n#   and → දෙකම සත්‍ය විය යුතුයි\n#   or  → එකක් සත්‍ය වුවත් ඇති\n#   not → පිළිතුර අනෙක් පැත්තට හරවයි\n# මෙහි: වයස 18+ සහ ID තිබේ නම් පමණක් \"Allowed\" True වේ.\n\nage = int(input(\"Enter your age: \"))\nhas_id = input(\"Do you have an ID? (yes/no): \") == \"yes\"\n\nprint(\"Adult:\", age >= 18)\nprint(\"Allowed:\", age >= 18 and has_id)\nprint(\"Child or senior:\", age < 13 or age > 60)\nprint(\"Not adult:\", not age >= 18)\n"
+    },
+    {
+      "title": "Assignment operators",
+      "code": "# Assignment operators: අගය වෙනස් කර නැවත ගබඩා කරයි.\n#   n += 5   එය   n = n + 5   ට සමානයි.\n#   -=   *=   //=   **=   ද එලෙසම ක්‍රියා කරයි.\n# උත්සාහ කරන්න: සෑම පියවරකින් පසු n හි අගය අනුමාන කර බලන්න.\n\nn = 10\nn += 5\nprint(n)\nn -= 3\nprint(n)\nn *= 2\nprint(n)\nn //= 5\nprint(n)\nn **= 3\nprint(n)\n"
+    },
+    {
+      "title": "Membership and identity",
+      "code": "# in / not in → අයිතමයක් list එකේ තිබේද / නැද්ද බලයි.\n# ==  → අගයන් සමානදැයි බලයි.\n# is  → එකම object එකද (මතකයේ එකම තැනද) බලයි.\n#   a == b → True (අගය එකයි),   a is b → False (වෙනම list දෙකක්)\n#   a is c → True (c = a නිසා එකම list එකයි)\n\ncolors = [\"red\", \"green\", \"blue\"]\n\nprint(\"red\" in colors)\nprint(\"pink\" not in colors)\n\na = [1, 2]\nb = [1, 2]\nc = a\nprint(a == b, a is b, a is c)\n"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "title": "Sorting & Searching Algorithms",
+  "items": [
+    {
+      "title": "Bubble sort",
+      "code": "# Bubble sort: ළඟ ළඟ අගයන් දෙක සසඳා, වැරදි පිළිවෙළට නම් මාරු කරයි.\n# මෙය නැවත නැවත කරන විට විශාලම අගය අගට පැමිණේ.\n# swapped = False නම් මාරුවක් නැත → දැනටමත් sorted, නතර කරයි.\n# items = items[:] → මුල් list එක වෙනස් නොවන ලෙස පිටපතක් ගනී.\n\ndef bubble_sort(items):\n    items = items[:]\n    n = len(items)\n    for i in range(n - 1):\n        swapped = False\n        for j in range(n - 1 - i):\n            if items[j] > items[j + 1]:\n                items[j], items[j + 1] = items[j + 1], items[j]\n                swapped = True\n        if not swapped:\n            break\n    return items\n\nprint(bubble_sort([64, 34, 25, 12, 22, 11, 90]))\n"
+    },
+    {
+      "title": "Insertion sort",
+      "code": "# Insertion sort: එක් එක් අගය ගෙන, දැනටමත් sorted කොටසේ නිවැරදි තැනට ඇතුළත් කරයි.\n# key = දැන් ඇතුළත් කරන අගය.\n# key ට වඩා විශාල අගයන් දකුණට ගෙන, හිස් වූ තැනට key එක දමයි.\n# කුඩා list සඳහා හොඳයි.\n\ndef insertion_sort(items):\n    items = items[:]\n    for i in range(1, len(items)):\n        key = items[i]\n        j = i - 1\n        while j >= 0 and items[j] > key:\n            items[j + 1] = items[j]\n            j -= 1\n        items[j + 1] = key\n    return items\n\nprint(insertion_sort([5, 2, 9, 1, 7]))\n"
+    },
+    {
+      "title": "Linear search",
+      "code": "# Linear search: list එකේ අයිතම පළමුවැන්නෙන් එකින් එක බලයි.\n# සොයන අගය හමුවුවහොත් එහි index එක දෙයි; නැත්නම් -1.\n# list එක sorted නොවුවත් භාවිතා කළ හැක, නමුත් විශාල list වලට සෙමින්.\n\ndef linear_search(items, target):\n    for index, value in enumerate(items):\n        if value == target:\n            return index\n    return -1\n\ndata = [8, 3, 5, 1, 9]\nprint(linear_search(data, 5))\nprint(linear_search(data, 7))\n"
+    },
+    {
+      "title": "Binary search",
+      "code": "# Binary search: මැද අගය බලා, සොයන අගය ඊට වඩා කුඩාද විශාලද බලයි,\n# අනතුරුව අඩක් ඉවත් කර ඉතිරි අඩේ නැවත සොයයි.\n# list එක අනිවාර්යයෙන්ම sorted විය යුතුයි!\n# low, high, mid → සොයන කොටසේ මුල, අග, මැද index.\n# Linear search වලට වඩා ඉතා වේගවත්.\n\ndef binary_search(items, target):\n    low, high = 0, len(items) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if items[mid] == target:\n            return mid\n        if items[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1\n\ndata = [2, 5, 8, 12, 16, 23, 38]   # the list must be sorted\nprint(binary_search(data, 23))\nprint(binary_search(data, 7))\n"
+    },
+    {
+      "title": "sorted() with key",
+      "code": "# sorted() මගින් මුල් list එක වෙනස් නොකර අලුත් sorted list එකක් දෙයි.\n# key=lambda s: s[1] → sort කළ යුත්තේ කුමන අගය අනුවද යන්න (මෙහි marks).\n# reverse=True → විශාලම සිට කුඩාම දක්වා.\n# s[0] අනුව sort කළ විට නම් අකාරාදී පිළිවෙළට.\n\nstudents = [(\"Nimal\", 82), (\"Kamala\", 91), (\"Sunil\", 67)]\n\nprint(sorted(students, key=lambda s: s[1], reverse=True))\nprint(sorted(students, key=lambda s: s[0]))\n"
+    }
+  ]
+}

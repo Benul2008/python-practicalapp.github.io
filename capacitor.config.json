@@ -1,0 +1,6 @@
+{
+  "appId": "com.bnkdigitallabs.pythonlab",
+  "appName": "BNK Python Lab",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}

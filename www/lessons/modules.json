@@ -1,0 +1,21 @@
+{
+  "title": "Functions & Modules",
+  "items": [
+    {
+      "title": "Functions: defaults, return, *args",
+      "code": "# Function යනු නැවත නැවත භාවිතා කළ හැකි code කොටසක් (def).\n#   area(width, height=1) → height නොදුන්නොත් 1 ලෙස ගනී (default අගය)\n#   return → පිළිතුර ආපසු දෙයි\n#   *scores → අගයන් ඕනෑම ගණනක් ගත හැක (*args)\n# උත්සාහ කරන්න: area(3, 7) ලෙස ඇමතීමට (call) බලන්න.\n\ndef area(width, height=1):\n    \"\"\"Return the area of a rectangle.\"\"\"\n    return width * height\n\ndef describe(name, *scores):\n    return name + \" average: \" + str(sum(scores) / len(scores))\n\nprint(area(4, 5))\nprint(area(4))\nprint(describe(\"Nimal\", 80, 90, 70))\n"
+    },
+    {
+      "title": "lambda, map and filter",
+      "code": "# lambda → නමක් නැති කුඩා function එකක් (එක පේළියේ).\n# map(square, numbers) → සෑම අයිතමයකටම function එක යොදයි.\n# filter(...) → කොන්දේසියට ගැළපෙන අයිතම පමණක් තබාගනී\n#   n % 2 == 0 → ඉරට්ටේ සංඛ්‍යා\n# list(...) මගින් ප්‍රතිඵලය list එකක් බවට පත් කරයි.\n\nnumbers = [1, 2, 3, 4, 5, 6]\nsquare = lambda n: n * n\n\nprint(list(map(square, numbers)))\nprint(list(filter(lambda n: n % 2 == 0, numbers)))\n"
+    },
+    {
+      "title": "Standard modules",
+      "code": "# Module යනු සූදානම් tools එකතුවක්; import කර භාවිතා කරයි.\n#   math     → sqrt (වර්ගමූලය), pi\n#   random   → අහඹු සංඛ්‍යා (1 සිට 6 දක්වා දාදු කැටයක් වගේ)\n#   datetime → දිනය සහ වේලාව\n\nimport math\nimport random\nfrom datetime import date\n\nprint(math.sqrt(144), math.pi)\nprint(random.randint(1, 6))\nprint(\"Today is\", date.today())\n"
+    },
+    {
+      "title": "Create and import your own module",
+      "code": "# ඔබටත් ඔබේම module එකක් සෑදිය හැක - එය .py ගොනුවක් (file).\n# මෙහි code එක mytools.py ගොනුව ලියා, පසුව import mytools කරයි.\n# mytools.greet() → එම ගොනුවේ function එක භාවිතා කිරීම.\n# run කළ පසු mytools.py Files panel එකේ දිස්වේ.\n\nimport importlib\n\n# Writes a module file. It appears in the Files panel after you run this.\nwith open(\"mytools.py\", \"w\") as f:\n    f.write(\"def greet(name):\\n    return 'Hello, ' + name\\n\\nPI = 3.14159\\n\")\n\nimportlib.invalidate_caches()\nimport mytools\n\nprint(mytools.greet(\"BNK\"))\nprint(mytools.PI)\n"
+    }
+  ]
+}

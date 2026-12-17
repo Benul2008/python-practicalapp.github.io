@@ -1,0 +1,17 @@
+{
+ "title": "Classes and Objects",
+ "items": [
+  {
+   "title": "Class and object",
+   "code": "# class → අච්චුවක්,  object → එයින් සාදන දෙයක්\n# __init__ → object සාදන විට ක්‍රියාත්මක වේ,  self → එම object එක\n\nclass Student:\n    def __init__(self, name, marks):\n        self.name = name\n        self.marks = marks\n\n    def result(self):\n        return \"Pass\" if self.marks >= 50 else \"Fail\"\n\ns = Student(\"Nimal\", 72)\nprint(s.name, s.result())\n"
+  },
+  {
+   "title": "Inheritance",
+   "code": "# child class එක parent class එකේ දේවල් ලබා ගනී\n\nclass Animal:\n    def __init__(self, name):\n        self.name = name\n    def speak(self):\n        return \"...\"\n\nclass Dog(Animal):\n    def speak(self):\n        return \"Woof\"\n\nfor a in [Animal(\"Thing\"), Dog(\"Rex\")]:\n    print(a.name, a.speak())\n"
+  },
+  {
+   "title": "Encapsulation",
+   "code": "# __balance → පිටතින් කෙලින්ම වෙනස් කිරීම වළක්වයි\n\nclass Account:\n    def __init__(self):\n        self.__balance = 0\n    def deposit(self, amount):\n        if amount > 0:\n            self.__balance += amount\n    def balance(self):\n        return self.__balance\n\nacc = Account()\nacc.deposit(500)\nprint(acc.balance())\n"
+  }
+ ]
+}

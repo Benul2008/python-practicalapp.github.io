@@ -1,0 +1,25 @@
+{
+  "title": "Control Structures",
+  "items": [
+    {
+      "title": "if / elif / else (grade)",
+      "code": "# if / elif / else මගින් කොන්දේසි කිහිපයක් පිළිවෙළට පරීක්ෂා කරයි.\n# පළමුව සත්‍ය වන කොන්දේසියේ කොටස පමණක් run වෙයි.\n#   75+ → A,  65+ → B,  50+ → C,  ඉතිරි → Fail\n# උත්සාහ කරන්න: 80, 70, 55, 30 ඇතුළත් කර බලන්න.\n\nmarks = int(input(\"Enter marks: \"))\n\nif marks >= 75:\n    print(\"Grade A\")\nelif marks >= 65:\n    print(\"Grade B\")\nelif marks >= 50:\n    print(\"Grade C\")\nelse:\n    print(\"Fail\")\n"
+    },
+    {
+      "title": "for loop and range()",
+      "code": "# for loop එකකින් එකම දේ නැවත නැවත කරයි.\n# range(1, 6) → 1, 2, 3, 4, 5  (අගට ඇති 6 ඇතුළත් නැහැ)\n# දෙවන loop එකෙන් 7 ගුණ කිරීමේ වගුව (multiplication table) පෙන්වයි.\n# f\"...\" තුළ { } ඇතුළේ ගණනය කළ අගයක් ලිවිය හැක.\n\nfor i in range(1, 6):\n    print(i)\n\nprint(\"Multiplication table of 7\")\nfor i in range(1, 11):\n    print(f\"7 x {i} = {7 * i}\")\n"
+    },
+    {
+      "title": "while loop with input",
+      "code": "# while loop එක කොන්දේසිය සත්‍ය වෙන තාක් නැවත නැවත run වේ.\n# while True: → අවසන් නොවන loop එකක්; break මගින් එයින් පිටවේ.\n# මෙහි: \"done\" ඇතුළත් කරන තෙක් සංඛ්‍යා එකතු කරයි (total) සහ ගණන් කරයි (count).\n# අවසානයේ එකතුව සහ සාමාන්‍යය (average) පෙන්වයි.\n\ntotal = 0\ncount = 0\n\nwhile True:\n    value = input(\"Enter a number (or 'done'): \")\n    if value == \"done\":\n        break\n    total += int(value)\n    count += 1\n\nif count > 0:\n    print(\"Total:\", total)\n    print(\"Average:\", total / count)\n"
+    },
+    {
+      "title": "break, continue and pass",
+      "code": "# break    → loop එක එවේලේම නවත්වයි\n# continue → මෙවර පියවර මඟහැර ඊළඟ එකට යයි\n# pass     → කිසිවක් නොකරයි (හිස් කොටසක් සඳහා)\n# මෙහි: 3 මඟහැරේ, 8 ට එන විට නවතී - ප්‍රතිඵලය 1 2 4 5 6 7\n\nfor n in range(1, 11):\n    if n == 3:\n        continue\n    if n == 8:\n        break\n    print(n)\n\nfor n in range(3):\n    pass\nprint(\"Loop finished\")\n"
+    },
+    {
+      "title": "Nested loops (pattern)",
+      "code": "# Nested loop = loop එකක් ඇතුළේ තවත් loop එකක්.\n# \"*\" * i → * ලකුණ i වතාවක් - තරු රටාවක් (pattern) සෑදේ.\n# පිටත loop එක පේළි, ඇතුළත loop එක තීරු පාලනය කරයි.\n# end=\"\\t\" → අලුත් පේළියක් වෙනුවට tab හිස්තැනක් තබයි.\n\nrows = 5\nfor i in range(1, rows + 1):\n    print(\"*\" * i)\n\nfor i in range(1, 4):\n    for j in range(1, 4):\n        print(i * j, end=\"\\t\")\n    print()\n"
+    }
+  ]
+}

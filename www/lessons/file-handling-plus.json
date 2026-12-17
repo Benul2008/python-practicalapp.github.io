@@ -1,0 +1,25 @@
+{
+  "title": "File Handling: Create, Read, Download",
+  "items": [
+    {
+      "title": "Write and read a text file",
+      "code": "# open(නම, \"w\") → ලිවීමට (පරණ දේ මකා අලුතින්),  \"r\" → කියවීමට.\n# with open(...) භාවිතා කළ විට ගොනුව ස්වයංක්‍රීයව වැසේ.\n# f.write() ගොනුවට ලියයි,  f.read() සියල්ල කියවයි.\n# \\n → අලුත් පේළියක්.\n\n# notes.txt appears in the Files panel after you run this. Use the arrow to download it.\nwith open(\"notes.txt\", \"w\") as f:\n    f.write(\"First line\\n\")\n    f.write(\"Second line\\n\")\n\nwith open(\"notes.txt\", \"r\") as f:\n    print(f.read())\n"
+    },
+    {
+      "title": "Append and read line by line",
+      "code": "# \"a\" (append) → පරණ දේ මකන්නේ නැතිව අගට එකතු කරයි.\n# for ... in f → ගොනුව පේළියෙන් පේළිය කියවයි.\n# enumerate(f, start=1) → පේළි අංක 1 සිට ලබා දෙයි.\n# line.strip() → පේළියේ අගට ඇති \\n ඉවත් කරයි.\n# උත්සාහ කරන්න: කිහිප වතාවක් run කර පේළි වැඩි වන හැටි බලන්න.\n\nwith open(\"log.txt\", \"a\") as f:\n    f.write(\"Program ran\\n\")\n\nwith open(\"log.txt\") as f:\n    for number, line in enumerate(f, start=1):\n        print(number, line.strip())\n"
+    },
+    {
+      "title": "CSV file",
+      "code": "# CSV යනු කොමා (,) වලින් වෙන් කළ දත්ත ඇති ගොනුවක් (Excel වගේ).\n# csv.writer → writerow() එක පේළියක්, writerows() පේළි කිහිපයක් ලියයි.\n# csv.DictReader → පළමු පේළිය තීරු නම් ලෙස ගෙන, row[\"name\"] ලෙස කියවයි.\n# newline=\"\" → අමතර හිස් පේළි නොවැටීමට.\n\nimport csv\n\nstudents = [(\"Nimal\", 82), (\"Kamala\", 91), (\"Sunil\", 67)]\n\nwith open(\"marks.csv\", \"w\", newline=\"\") as f:\n    writer = csv.writer(f)\n    writer.writerow([\"name\", \"mark\"])\n    writer.writerows(students)\n\nwith open(\"marks.csv\", newline=\"\") as f:\n    for row in csv.DictReader(f):\n        print(row[\"name\"], \"scored\", row[\"mark\"])\n"
+    },
+    {
+      "title": "JSON file",
+      "code": "# JSON යනු dictionary / list වැනි දත්ත text ගොනුවක ගබඩා කරන ආකාරයක්.\n#   json.dump() → දත්ත ගොනුවට ලියයි   (indent=2 → කියවීමට පහසු ලෙස)\n#   json.load() → ගොනුවෙන් නැවත දත්ත ලබාගනී\n# මෙහි: marks වල සාමාන්‍යය (එකතුව ÷ ගණන) ගණනය කරයි.\n\nimport json\n\ndata = {\"name\": \"Nimal\", \"marks\": [82, 75, 90]}\nwith open(\"student.json\", \"w\") as f:\n    json.dump(data, f, indent=2)\n\nwith open(\"student.json\") as f:\n    loaded = json.load(f)\nprint(loaded[\"name\"], sum(loaded[\"marks\"]) / len(loaded[\"marks\"]))\n"
+    },
+    {
+      "title": "Handle a missing file",
+      "code": "# try / except මගින් error එකක් ආවත් program එක කඩා වැටෙන්නේ නැහැ.\n# ගොනුව නැත්නම් FileNotFoundError අල්ලාගෙන පණිවිඩයක් පෙන්වයි.\n# os.listdir(\".\") → දැනට ඇති ගොනු ලැයිස්තුව.\n# උත්සාහ කරන්න: නොපවතින නමක් (xyz.txt) ඇතුළත් කර බලන්න.\n\nimport os\n\nname = input(\"File to open: \")\ntry:\n    with open(name) as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print(name, \"does not exist.\")\n\nprint(\"Files here:\", os.listdir(\".\"))\n"
+    }
+  ]
+}

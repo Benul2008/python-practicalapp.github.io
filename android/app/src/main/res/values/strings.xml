@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">BNK Python Lab</string>
+    <string name="title_activity_main">BNK Python Lab</string>
+    <string name="package_name">com.bnkdigitallabs.pythonlab</string>
+    <string name="custom_url_scheme">com.bnkdigitallabs.pythonlab</string>
+</resources>

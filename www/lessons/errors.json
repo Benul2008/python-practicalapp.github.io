@@ -1,0 +1,17 @@
+{
+ "title": "Exceptions",
+ "items": [
+  {
+   "title": "try / except / else / finally",
+   "code": "# try → දෝෂ විය හැකි code,  except → දෝෂය අල්ලා ගැනීම\n# else → දෝෂ නැත්නම්,  finally → සැමවිටම\n\ntry:\n    n = int(input(\"Number: \"))\n    result = 100 / n\nexcept ValueError:\n    print(\"Numbers only\")\nexcept ZeroDivisionError:\n    print(\"Cannot divide by zero\")\nelse:\n    print(result)\nfinally:\n    print(\"Done\")\n"
+  },
+  {
+   "title": "raise your own error",
+   "code": "# raise → අපිම දෝෂයක් ඇති කිරීම\n\ndef set_age(age):\n    if age < 0:\n        raise ValueError(\"Age cannot be negative\")\n    return age\n\ntry:\n    set_age(-5)\nexcept ValueError as e:\n    print(\"Error:\", e)\n"
+  },
+  {
+   "title": "Ask until the input is valid",
+   "code": "# නිවැරදි අගයක් ලැබෙන තුරු නැවත අසන්න\n\nwhile True:\n    try:\n        age = int(input(\"Age: \"))\n        break\n    except ValueError:\n        print(\"Try again\")\nprint(\"Age is\", age)\n"
+  }
+ ]
+}

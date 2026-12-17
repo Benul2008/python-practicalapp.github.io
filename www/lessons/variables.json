@@ -1,0 +1,25 @@
+{
+  "title": "Variables & Data Types",
+  "items": [
+    {
+      "title": "Variables and type()",
+      "code": "# විචල්‍යයක් (variable) යනු දත්ත ගබඩා කර තබාගන්නා නමක්.\n# name = \"Nimal\"  →  name නම් variable එකේ \"Nimal\" ගබඩා වෙනවා.\n# type() මගින් දත්තයේ වර්ගය (data type) බලාගත හැක:\n#   str = අකුරු / වාක්‍ය,  int = නිඛිල සංඛ්‍යා,\n#   float = දශම සංඛ්‍යා,  bool = True / False\n# උත්සාහ කරන්න: ඔබේම නම සහ වයස දමා run කරන්න.\n\nname = \"Nimal\"\nage = 17\nheight = 1.68\nis_student = True\n\nprint(name, type(name))\nprint(age, type(age))\nprint(height, type(height))\nprint(is_student, type(is_student))\n"
+    },
+    {
+      "title": "Type conversion",
+      "code": "# input() මගින් ලැබෙන්නේ හැමවිටම str (අකුරු) එකක්.\n# ගණිත කර්ම කිරීමට පෙර වර්ගය වෙනස් කළ යුතුයි (type conversion):\n#   int()   → නිඛිලයක් බවට\n#   float() → දශම සංඛ්‍යාවක් බවට\n#   str()   → අකුරු බවට\n# උත්සාහ කරන්න: 5 ඇතුළත් කර බලන්න. ඉන්පසු \"abc\" ඇතුළත් කළ විට මොකද වෙන්නේ?\n\na = input(\"Enter a number: \")\nprint(type(a))\n\nn = int(a)\nprint(n + 10)\nprint(float(n) / 4)\nprint(str(n) + \" apples\")\n"
+    },
+    {
+      "title": "Strings",
+      "code": "# String යනු අකුරු වැලක්. උද්ධෘත ලකුණු (quotes) ඇතුළත ලියනවා.\n#   .upper() / .lower() → ලොකු / පොඩි අකුරු බවට\n#   len()               → අකුරු ගණන\n#   text[0]  → පළමු අකුර,  text[-1] → අන්තිම අකුර\n#   text[0:6] → 0 සිට 5 දක්වා අකුරු (slicing)\n#   .replace()      → වචනයක් වෙනස් කිරීම\n#   \"gram\" in text  → එය තිබේදැයි පරීක්ෂා කිරීම\n#   f\"...\"          → { } ඇතුළත variable අගය ඇතුළත් කරයි\n\ntext = \"Python Programming\"\n\nprint(text.upper())\nprint(text.lower())\nprint(len(text))\nprint(text[0], text[-1])\nprint(text[0:6])\nprint(text.replace(\"Python\", \"Java\"))\nprint(\"gram\" in text)\nprint(f\"Text has {len(text)} characters\")\n"
+    },
+    {
+      "title": "Lists and tuples",
+      "code": "# List යනු අයිතම කිහිපයක් එකම තැනක තබන ගබඩාවක්  [ ]\n#   .append() → අගට එකතු කරයි,  .remove() → ඉවත් කරයි\n#   index එක 0 න් පටන් ගනී:  fruits[0] = පළමු අයිතමය\n#   len() → අයිතම ගණන\n# Tuple ( ) යනු list එක වගේමයි, නමුත් පසුව වෙනස් කළ නොහැක.\n# උත්සාහ කරන්න: ඔබට ප්‍රිය පළතුරක් list එකට එකතු කරන්න.\n\nfruits = [\"apple\", \"banana\", \"cherry\"]\nfruits.append(\"mango\")\nfruits.remove(\"banana\")\nprint(fruits)\nprint(fruits[0], len(fruits))\n\npoint = (3, 4)\nprint(point[0], point[1])\n"
+    },
+    {
+      "title": "Dictionaries and sets",
+      "code": "# Dictionary { } යනු key : value යුගල ගබඩා කරයි.\n#   student[\"age\"] = 19       → පවතින අගය වෙනස් කරයි\n#   student[\"school\"] = ...   → අලුත් key එකක් එකතු කරයි\n#   .items() → key සහ value දෙකම ලබා දෙයි (for loop එකට)\n# Set { } යනු එකම අගය දෙවරක් තබා නොගන්නා එකතුවක්.\n#   2, 3 නැවත නැවත ලිව්වත් එක් වරක් පමණක් ඉතිරි වේ.\n\nstudent = {\"name\": \"Kamal\", \"age\": 18, \"grade\": \"A\"}\nstudent[\"age\"] = 19\nstudent[\"school\"] = \"BNK College\"\n\nfor key, value in student.items():\n    print(key, \"->\", value)\n\nnumbers = {1, 2, 2, 3, 3, 3}\nprint(numbers)\n"
+    }
+  ]
+}

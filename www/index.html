@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1016">
+<title>BNK Python Practical Lab</title>
+<script>try{var t=localStorage.getItem("bnk.theme");if(t!=="light"&&t!=="dark")t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.setAttribute("data-theme",t);if(t==="light"){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#e6eaf3"}}catch(e){document.documentElement.setAttribute("data-theme","dark")}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+<script src="pyodide/pyodide.js"></script>
+</head>
+<body>
+<div id="boot" role="status" aria-live="polite">
+  <div class="boot-card">
+    <div class="boot-logo"><span>py</span><i></i></div>
+    <div class="boot-title">BNK Python Practical Lab</div>
+    <div class="boot-bar"><b></b></div>
+    <div id="bootMsg">Loading Python&hellip;</div>
+    <div id="bootTip" class="boot-tip"></div>
+  </div>
+</div>
+<header id="top">
+  <button id="toggleTree" title="Show or hide files" aria-label="Show or hide files">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+  </button>
+  <span class="brand"><span class="logo">py</span><span>BNK Python Practical Lab</span></span>
+  <span class="spacer"></span>
+  <button id="dashBtn" title="My progress, bookmarks and notes" aria-label="My progress, bookmarks and notes">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 13V8M8 13V3M13 13V6"/></svg>
+  </button>
+  <button id="themeBtn" title="Switch to light mode" aria-label="Switch dark / light mode">
+    <svg class="sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg>
+    <svg class="moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13.2 9.6A5.6 5.6 0 0 1 6.4 2.8a5.6 5.6 0 1 0 6.8 6.8z"/></svg>
+  </button>
+  <button id="findBtn" title="Find and replace (Ctrl+F)" aria-label="Find and replace">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+  </button>
+  <button id="kbMode" title="On-screen keyboard: Auto" aria-label="On-screen keyboard mode">
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="1.5" y="3.5" width="13" height="9" rx="1.8"/><path d="M4 6.5h.01M6.5 6.5h.01M9 6.5h.01M11.5 6.5h.01M4.5 9.5h7"/><path class="slash" d="M2.5 14 13.5 2"/></svg>
+  </button>
+  <select id="lessons" title="Open a practical"><option value="">Practicals…</option></select>
+  <button id="run" class="runbtn" disabled title="Run (Shift+F10 or Ctrl+Enter)">
+    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11a.5.5 0 0 0 .76.43l9-5.5a.5.5 0 0 0 0-.86l-9-5.5A.5.5 0 0 0 4 2.5z"/></svg>
+    Run <kbd>Ctrl ⏎</kbd>
+  </button>
+</header>
+
+<div id="ide">
+  <aside id="tree">
+    <div class="tw-title"><span>Project</span>
+      <span>
+        <button id="sqlBtn" title="SQL database panel" aria-label="SQL database panel">SQL</button>
+        <button id="newFile" title="New file" aria-label="New file"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8 3v10M3 8h10"/></svg></button>
+        <button id="openFile" title="Open file from device" aria-label="Open file from device"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 11V3M4.5 6.5 8 3l3.5 3.5M3 13h10"/></svg></button>
+      </span>
+    </div>
+    <ul id="files"></ul>
+  </aside>
+
+  <section id="center">
+    <div id="editorCard">
+      <div id="tabRow">
+        <div id="tabs"></div>
+        <div id="tabTools">
+          <button id="lineMarkBtn" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M4 2.5h8v11L8 10.8l-4 2.7z"/></svg></button>
+          <button id="starBtn" type="button" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="m8 2 1.8 3.8 4.2.5-3.1 2.9.8 4.1L8 11.3l-3.7 2 .8-4.1L2 6.3l4.2-.5z"/></svg></button>
+          <button id="doneBtn" type="button" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="m5.3 8.2 1.9 1.9 3.6-3.9"/></svg></button>
+        </div>
+      </div>
+      <div id="findBar" hidden>
+        <div class="fb-row">
+          <input id="fbFind" type="text" placeholder="Find" aria-label="Find" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">
+          <span id="fbCount" aria-live="polite"></span>
+          <button id="fbPrev" type="button" title="Previous match" aria-label="Previous match">&uarr;</button>
+          <button id="fbNext" type="button" title="Next match" aria-label="Next match">&darr;</button>
+          <button id="fbCase" type="button" title="Match case" aria-label="Match case">Aa</button>
+          <button id="fbClose" type="button" title="Close" aria-label="Close find">&times;</button>
+        </div>
+        <div class="fb-row">
+          <input id="fbRepl" type="text" placeholder="Replace with" aria-label="Replace with" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false">
+          <button id="fbOne" type="button" title="Replace this match">Replace</button>
+          <button id="fbAll" type="button" title="Replace every match">All</button>
+        </div>
+      </div>
+      <div id="editorWrap">
+        <div id="gutter" aria-hidden="true"></div>
+        <div id="codeBox">
+          <pre id="fm" aria-hidden="true"></pre>
+          <pre id="hl" aria-hidden="true"></pre>
+          <textarea id="editor" wrap="off" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" aria-label="Code editor"></textarea>
+        </div>
+      </div>
+      <div id="suggest" aria-label="Suggestions"></div>
+    </div>
+
+    <div id="split" role="separator" aria-orientation="horizontal" aria-label="Resize editor and output. Drag, or use arrow keys. Double-tap to reset." tabindex="0"><span></span></div>
+
+    <div id="bottom">
+      <div class="tw-tabs">
+        <button class="on" data-pane="runPane">Output</button>
+        <button data-pane="termPane">Terminal</button>
+        <button id="notesTab" data-pane="notesPane">Notes</button>
+        <span class="spacer"></span>
+        <button id="restartShell" hidden title="Restart shell: forget all variables (like closing and reopening Python)" aria-label="Restart shell"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 8a5 5 0 1 1-1.6-3.7M13 2.6v2.7h-2.7"/></svg><span class="lbl">Restart</span></button>
+        <button id="sizeBtn" title="Resize panels: editor bigger / equal / output bigger" aria-label="Resize panels"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v11M5 5.2 8 2.5l3 2.7M5 10.8l3 2.7 3-2.7"/></svg><span class="lbl">Size</span></button>
+        <button id="clearOut" title="Clear output">Clear</button>
+        <button id="saveFile" title="Download this file (Ctrl+S)">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v8M4.5 7.5 8 11l3.5-3.5M3 13h10"/></svg><span class="lbl">Save file</span></button>
+      </div>
+      <div id="runPane" class="pane on"><pre id="runOut"></pre></div>
+      <div id="termPane" class="pane">
+        <pre id="termOut"></pre>
+        <div id="termline"><span id="prompt">&gt;&gt;&gt;</span><input id="termin" placeholder="Type Python, or help for commands" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" disabled></div>
+      </div>
+      <div id="notesPane" class="pane">
+        <div class="note-head"><span>Note for <strong id="noteFor"></strong></span><span id="noteState" aria-live="polite"></span></div>
+        <textarea id="noteText" placeholder="Write what you learned, or what to try again. සිංහලෙන් ලිවිය හැක." aria-label="Your note"></textarea>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer id="status">
+  <span id="stPy">Loading Python…</span><span class="spacer"></span>
+  <span class="fsbox"><button id="fsDown" type="button" title="Smaller text" aria-label="Smaller text">A−</button><button id="fsUp" type="button" title="Bigger text" aria-label="Bigger text">A+</button></span>
+  <span id="stPos">1:1</span><span class="enc">UTF-8</span><span class="enc">LF</span><span id="stFile"></span>
+</footer>
+<p id="credit">Concept, design and development by <font color="#f0f8ff"><strong>Benul Nethula</strong></font> from <a href="https://bnkdigitallabs.netlify.app/" target="_blank" rel="noopener noreferrer">BNK Digital Labs</a></p>
+<input type="file" id="filePicker" accept=".py,.sql,.txt,.csv,.json,.db,.sqlite,.sqlite3,text/plain" multiple hidden>
+
+<div id="dbv" hidden>
+  <div class="dbv-card" role="dialog" aria-modal="true" aria-labelledby="dbvName">
+    <div class="dbv-head"><strong id="dbvName"></strong><span class="spacer"></span>
+      <button id="dbvDl" type="button" title="Download this database">&darr; Download</button>
+      <button id="dbvClose" type="button" aria-label="Close" title="Close">&times;</button></div>
+    <div id="sqlBar"><div id="sqlQuick"><button type="button" data-q="create">New table</button><button type="button" data-q="select">Browse</button><button type="button" data-q="structure">Structure</button><button type="button" data-q="insert">Insert</button><button type="button" data-q="update">Update</button><button type="button" data-q="delete">Delete</button><button type="button" data-q="drop">Drop</button></div><textarea id="sqlText" rows="5" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="Type SQL here, e.g. SELECT * FROM students;" aria-label="SQL"></textarea><button id="sqlRun" type="button">Run SQL</button></div>
+    <div id="sqlOut"></div>
+    <div id="dbvTabs"></div>
+    <div id="dbvInfo"></div>
+    <div id="dbvBody"></div>
+  </div>
+</div>
+
+<div id="dash" hidden>
+  <div class="dash-card" role="dialog" aria-modal="true" aria-labelledby="dashName">
+    <div class="dash-head"><strong id="dashName">My progress</strong><button id="dashClose" type="button" aria-label="Close" title="Close">&times;</button></div>
+    <div id="dashBody"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script src="learn.js"></script>
+<script src="sqladmin.js"></script>
+<script src="shellplus.js"></script>
+<script src="files.js"></script>
+<script src="undo.js"></script>
+<script src="tools.js"></script>
+<script src="settings.js"></script>
+</body>
+</html>
