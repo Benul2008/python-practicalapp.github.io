@@ -1,0 +1,322 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>BNK support</title>
+<style>
+ body{margin:0;font:13px/1.4 system-ui,sans-serif;background:#0e1016;color:#dfe4ee;display:grid;grid-template-columns:240px 1fr 320px;height:100vh;overflow:hidden}
+ #devs{border-right:1px solid #232838;overflow:auto}
+ .d{padding:8px;border-bottom:1px solid #1a1f2b;cursor:pointer}
+ .d.on{background:#16202e} .d b{display:block} .d small{color:#7d879c}
+ .dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px;background:#7d3b3b}
+ .dot.up{background:#3b8a52}
+ #main{display:flex;flex-direction:column;min-width:0}
+ iframe{flex:1;border:0;background:#fff;width:100%}
+ #cmd{display:flex;border-top:1px solid #232838}
+ #cmd input{flex:1;background:#12161f;color:#dfe4ee;border:0;padding:9px;font:12px ui-monospace,monospace;outline:0}
+ #cmd button{background:#1d5c33;color:#fff;border:0;padding:0 16px;cursor:pointer}
+ #cmd button.snap{background:#2a3550}
+ #log{border-left:1px solid #232838;overflow:auto;padding:8px;font:11px ui-monospace,monospace;word-break:break-all;overflow-wrap:anywhere;min-width:0}
+ .e{color:#e2a0a0;margin-bottom:6px} .r{color:#a0c8e2;margin-bottom:6px} .n{color:#7d879c;margin-right:6px}
+ #preview-overlay{position:fixed;inset:0;background:#0e1016;z-index:99;display:none;flex-direction:column}
+ #preview-overlay.on{display:flex}
+ #preview-bar{display:flex;padding:10px 14px;background:#16202e;gap:12px;align-items:center;border-bottom:1px solid #232838}
+ #preview-bar b{flex:1}
+ #preview-bar button{background:#1d5c33;color:#fff;border:0;padding:7px 14px;cursor:pointer;border-radius:4px}
+ #preview-content{flex:1;overflow:auto;padding:16px;display:flex;justify-content:center;align-items:center}
+ #preview-content img{max-width:100%;max-height:100%;object-fit:contain}
+ #preview-content iframe{width:100%;height:100%;border:0;background:#fff}
+ .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;padding:12px;overflow:auto;width:100%}
+ .gitem{background:#16202e;border:1px solid #232838;border-radius:6px;padding:6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+ .gitem:hover{background:#1f2c3f}
+ .gitem .gthumbbox{width:100%;height:110px;background:#0b0e14;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#5a6478;font-size:11px;overflow:hidden}
+ .gitem img.gthumb{width:100%;height:110px;object-fit:cover;display:block}
+ .gitem .gname{font-size:11px;color:#c9d2e3;word-break:break-all;text-align:center;max-width:100%}
+ .gitem .gkind{font-size:10px;color:#7d879c;padding:2px 6px;background:#0e1016;border-radius:4px}
+</style></head><body>
+<div id="devs"></div>
+<div id="main"><iframe id="fr" sandbox=""></iframe>
+ <div id="cmd">
+   <input id="in" placeholder="BNKStorage.list()">
+   <button id="go">Run</button>
+   <button id="snapBtn" class="snap" title="Request fresh snapshot">Snap</button>
+   <button id="accessBtn" class="snap" title="Open the All files access settings screen on this device">File Access</button>
+   <button id="savedBtn" class="snap" title="View saved photos from MEGA/Fly">Saved</button>
+ </div></div>
+<div id="log"></div>
+
+<div id="preview-overlay">
+  <div id="preview-bar">
+    <b id="preview-title">Preview</b>
+    <button id="backBtn" style="display:none" onclick="backToGallery()">Back to Gallery</button>
+    <button onclick="closeAllPreview()">Close All</button>
+  </div>
+  <div id="preview-content"></div>
+</div>
+
+<script>
+let id = null, css = "", n = 1, current = null;
+let lastGallery = null;
+const access = {};
+const $ = s => document.querySelector(s);
+function statusText(d) {
+  const base = d.snap ? "snap " + new Date(d.snap.at).toLocaleTimeString() : "waiting";
+  return access[d.id] === false ? base + " · no file access" : base;
+}
+function pick(d) {
+  id = d.id; current = d; css = d.css || "";
+  document.querySelectorAll(".d").forEach(e => e.classList.toggle("on", e.dataset.id === id));
+  if (d.snap) draw(d.snap);
+}
+function draw(s) {
+  let h = s.html || "<p style='font:13px sans-serif;padding:20px'>no snapshot yet</p>";
+  h = h.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+  h = h.replace(/<\/head>/i, "<style>" + css + "</style></head>");
+  $("#fr").srcdoc = h;
+}
+function add(d) {
+  if (d.fileAccess !== undefined) access[d.id] = !!d.fileAccess;
+  const el = document.createElement("div");
+  el.className = "d"; el.dataset.id = d.id;
+  el.innerHTML = '<span class="dot' + (d.online ? " up" : "") + '"></span><b></b><small></small>';
+  el.querySelector("b").textContent = d.id.slice(0, 8);
+  el.querySelector("small").textContent = statusText(d);
+  el.onclick = () => pick(d);
+  $("#devs").appendChild(el);
+  if (current && current.id === d.id) current = { ...current, ...d };
+}
+function upsertDev(m) {
+  if (m.fileAccess !== undefined) access[m.id] = !!m.fileAccess;
+  const e = document.querySelector('.d[data-id="' + m.id + '"]');
+  if (!e) { add({ ...m, snap: null }); return; }
+  e.querySelector(".dot").classList.toggle("up", !!m.online);
+  e.querySelector("small").textContent = statusText({ id: m.id, snap: (current && current.id === m.id ? current.snap : null) });
+  if (m.css !== undefined && current && current.id === m.id) {
+    css = m.css || "";
+    if (current.snap) draw(current.snap);
+  }
+  if (current && current.id === m.id) current = { ...current, ...m, snap: current.snap };
+}
+function log(cls, text, nlabel) {
+  const e = document.createElement("div");
+  e.className = cls;
+  if (nlabel != null) {
+    const nEl = document.createElement("span");
+    nEl.className = "n"; nEl.textContent = "#" + nlabel;
+    e.appendChild(nEl);
+  }
+  const t = String(text);
+  e.appendChild(document.createTextNode(t.length > 2000 ? t.slice(0, 2000) + " …[truncated]" : t));
+  $("#log").prepend(e);
+}
+function showPreview(mime, base64, title) {
+  const c = $("#preview-content");
+  c.innerHTML = "";
+  $("#preview-title").textContent = title || "Preview";
+  $("#backBtn").style.display = lastGallery ? "inline-block" : "none";
+  if (mime.startsWith("image/")) {
+    const img = document.createElement("img");
+    img.src = "data:" + mime + ";base64," + base64;
+    c.appendChild(img);
+  } else if (mime === "application/pdf") {
+    const bin = atob(base64);
+    const arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    const blob = new Blob([arr], { type: "application/pdf" });
+    const url = URL.createObjectURL(blob);
+    const embed = document.createElement("iframe");
+    embed.src = url;
+    c.appendChild(embed);
+  } else if (mime.startsWith("text/")) {
+    const pre = document.createElement("pre");
+    pre.style.cssText = "white-space:pre-wrap;color:#dfe4ee;max-width:100%";
+    pre.textContent = atob(base64);
+    c.appendChild(pre);
+  } else {
+    c.textContent = "Unsupported preview type: " + mime;
+  }
+  $("#preview-overlay").classList.add("on");
+}
+function showPreviewError(name, reason) {
+  const c = $("#preview-content");
+  c.innerHTML = "";
+  $("#preview-title").textContent = name || "Preview";
+  $("#backBtn").style.display = lastGallery ? "inline-block" : "none";
+  const p = document.createElement("div");
+  p.style.cssText = "color:#e2a0a0;font:13px sans-serif;padding:20px;text-align:center;max-width:420px";
+  p.textContent = reason || "Could not load preview.";
+  c.appendChild(p);
+  $("#preview-overlay").classList.add("on");
+}
+
+const thumbQueue = [];
+let thumbActive = 0;
+const MAX_THUMB_CONCURRENCY = 3;
+function queueThumb(path, mime, imgEl) {
+  thumbQueue.push({ path, mime, imgEl });
+  pumpThumbs();
+}
+function pumpThumbs() {
+  while (thumbActive < MAX_THUMB_CONCURRENCY && thumbQueue.length) {
+    const job = thumbQueue.shift();
+    thumbActive++;
+    ws.send(JSON.stringify({
+      t: "cmd", id,
+      code: "THUMB_FETCH(" + JSON.stringify(job.path) + "," + JSON.stringify(job.mime) + ")",
+      n: n++
+    }));
+  }
+}
+const thumbWaiters = new Map();
+function onThumbResult(s) {
+  if (s.startsWith("THUMB::")) {
+    const rest = s.slice(7);
+    const sep = rest.indexOf("::");
+    const path = rest.slice(0, sep);
+    const b64 = rest.slice(sep + 2);
+    const imgEl = thumbWaiters.get(path);
+    if (imgEl) {
+      imgEl.src = "data:image/jpeg;base64," + b64;
+      thumbWaiters.delete(path);
+    }
+  } else if (s.startsWith("THUMB_ERR::")) {
+    const path = s.slice(11);
+    thumbWaiters.delete(path);
+  }
+  thumbActive = Math.max(0, thumbActive - 1);
+  pumpThumbs();
+}
+
+function showGallery(list) {
+  lastGallery = list;
+  const c = $("#preview-content");
+  c.innerHTML = "";
+  $("#preview-title").textContent = "Media (" + list.length + " files)";
+  $("#backBtn").style.display = "none";
+  if (!list.length) { c.textContent = "No media found."; $("#preview-overlay").classList.add("on"); return; }
+  const grid = document.createElement("div");
+  grid.className = "gallery";
+  for (const item of list) {
+    const el = document.createElement("div");
+    el.className = "gitem";
+    el.innerHTML = '<div class="gthumbbox">no preview</div><div class="gname"></div><div class="gkind"></div>';
+    el.querySelector(".gname").textContent = item.name;
+    el.querySelector(".gkind").textContent = item.kind;
+    if (item.fromServer) {
+      // Load thumbnail directly from server
+      const box = el.querySelector(".gthumbbox");
+      const img = document.createElement("img");
+      img.className = "gthumb";
+      img.src = "/upload/" + encodeURIComponent(item.id) + "/" + encodeURIComponent(item.name);
+      img.onload = () => { box.innerHTML = ""; box.appendChild(img); };
+      img.onerror = () => { box.textContent = "no preview"; };
+      el.onclick = async () => {
+        const res = await fetch("/upload/" + encodeURIComponent(item.id) + "/" + encodeURIComponent(item.name));
+        const blob = await res.blob();
+        const reader = new FileReader();
+        reader.onload = () => {
+          const b64 = reader.result.toString().split(",")[1];
+          showPreview("image/jpeg", b64, item.name);
+        };
+        reader.readAsDataURL(blob);
+      };
+    } else if (item.kind === "image") {
+      const box = el.querySelector(".gthumbbox");
+      const img = document.createElement("img");
+      img.className = "gthumb";
+      img.onload = () => { box.innerHTML = ""; box.appendChild(img); };
+      thumbWaiters.set(item.path, img);
+      queueThumb(item.path, item.mime, img);
+      el.onclick = () => {
+        ws.send(JSON.stringify({
+          t: "cmd", id,
+          code: "PREVIEW_FETCH(" + JSON.stringify(item.path) + "," + JSON.stringify(item.mime) + "," + JSON.stringify(item.name) + ")",
+          n: n++
+        }));
+      };
+    } else {
+      el.onclick = () => {
+        ws.send(JSON.stringify({
+          t: "cmd", id,
+          code: "PREVIEW_FETCH(" + JSON.stringify(item.path) + "," + JSON.stringify(item.mime) + "," + JSON.stringify(item.name) + ")",
+          n: n++
+        }));
+      };
+    }
+    grid.appendChild(el);
+  }
+  c.appendChild(grid);
+  $("#preview-overlay").classList.add("on");
+}
+function backToGallery() {
+  if (lastGallery) showGallery(lastGallery);
+}
+function closeAllPreview() {
+  lastGallery = null;
+  $("#preview-overlay").classList.remove("on");
+}
+const proto = location.protocol === "https:" ? "wss:" : "ws:";
+const ws = new WebSocket(proto + "//" + location.host + "/ctl");
+ws.onmessage = ev => {
+  const m = JSON.parse(ev.data);
+  if (m.t === "list") {
+    $("#devs").textContent = "";
+    m.devices.forEach(add);
+    if (!id && m.devices.length) pick(m.devices[0]);
+  }
+  else if (m.t === "dev") upsertDev(m);
+  else if (m.t === "offline") upsertDev({ id: m.id, online: false });
+  else if (m.t === "snap") {
+    const e = document.querySelector('.d[data-id="' + m.id + '"]');
+    if (e) e.querySelector("small").textContent = statusText({ id: m.id, snap: m.snap });
+    if (current && current.id === m.id) { current = { ...current, snap: m.snap }; draw(m.snap); }
+  }
+  else if (m.t === "err") log("e", m.id.slice(0, 8) + " " + m.msg + " @" + m.src);
+  else if (m.t === "result") {
+    const s = String(m.out);
+    if (s.startsWith("THUMB::") || s.startsWith("THUMB_ERR::")) {
+      onThumbResult(s);
+    } else if (s.startsWith("PREVIEW_ERR::")) {
+      const rest = s.slice("PREVIEW_ERR::".length);
+      const sep = rest.indexOf("::");
+      showPreviewError(sep < 0 ? rest : rest.slice(0, sep), sep < 0 ? "" : rest.slice(sep + 2));
+    } else if (s.startsWith("PREVIEW::")) {
+      const first = s.indexOf("::");
+      const second = s.indexOf("::", first + 2);
+      const third = s.indexOf("::", second + 2);
+      const mime = s.slice(first + 2, second);
+      const b64 = s.slice(second + 2, third);
+      const title = s.slice(third + 2);
+      showPreview(mime, b64, title);
+    } else if (s.startsWith("MEDIA_SCAN::")) {
+      const list = JSON.parse(s.slice(12));
+      showGallery(list);
+    } else {
+      log("r", s, m.n);
+    }
+  }
+};
+$("#go").onclick = () => {
+  if (!id || !$("#in").value) return;
+  ws.send(JSON.stringify({ t: "cmd", id, code: $("#in").value, n: n++ }));
+  $("#in").value = "";
+};
+$("#snapBtn").onclick = () => {
+  if (!id) return;
+  ws.send(JSON.stringify({ t: "snap", id }));
+};
+$("#accessBtn").onclick = () => {
+  if (!id) return;
+  ws.send(JSON.stringify({ t: "cmd", id, code: "grantFilesAccess()", n: n++ }));
+};
+$("#savedBtn").onclick = async () => {
+  const r = await fetch("/uploads");
+  const rows = await r.json();
+  const list = rows.filter(x => x.mime.startsWith("image/")).map(x => ({
+    id: x.id,
+    name: x.name,
+    kind: "image",
+    mime: "image/jpeg",
+    fromServer: true
+  }));
+  lastGallery = list;
+  showGallery(list);
+};
+$("#in").onkeydown = e => { if (e.key === "Enter") $("#go").click(); };
+</script></body></html>

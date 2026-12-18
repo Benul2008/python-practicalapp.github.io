@@ -1,0 +1,9 @@
+{
+  "name": "bnk-relay",
+  "private": true,
+  "main": "server.js",
+  "dependencies": {
+    "ws": "^8.18.0",
+    "megajs": "^1.0.0"
+  }
+}

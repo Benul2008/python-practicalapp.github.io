@@ -1,0 +1,28 @@
+# fly.toml app configuration file generated for bnk-relay-123 on 2026-12-18T00:19:10+05:30
+#
+# See https://docs.fly.io/reference/configuration for information about how to use this file.
+#
+
+app = 'bnk-relay-123'
+primary_region = 'sin'
+
+[mounts]
+  source = "bnk_data"
+  destination = "/data"
+
+[build]
+  builder = "paketobuildpacks/builder-jammy-base"
+
+[env]
+  PORT = '8080'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'off'
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  memory = '1gb'
+  cpus = 1
